@@ -3,26 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Security & Architecture — CleanDoc for Confluence</title>
+  <title>Security Policy — CleanDoc for Confluence</title>
   <style>
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.7; }
     .wrap { max-width: 820px; margin: 0 auto; padding: 48px 24px; }
     h1, h2 { color: #fff; }
+    h2 { margin-top: 36px; font-size: 1.25rem; }
     ul { padding-left: 20px; }
     a { color: #60a5fa; }
+    code { background: #1e293b; padding: 1px 5px; border-radius: 4px; }
+    .contact { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px 20px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <p><a href="index.html">&larr; Back to CleanDoc</a></p>
-    <h1>Security &amp; Architecture</h1>
+    <h1>Security Policy</h1>
+    <p><strong>App:</strong> CleanDoc — Stale-Page &amp; Offboarding Cleaner for Confluence (Atlassian Marketplace app 3327012494)<br />
+    <strong>Publisher:</strong> Pierre Cassagnettes, SignalCraft Apps (France) &middot; <strong>Last updated:</strong> 10 December 2026</p>
+
+    <div class="contact">
+      <strong>Security contact:</strong> <a href="mailto:security@signalcraftapps.com">security@signalcraftapps.com</a><br />
+      Use this address for every security-related inquiry: vulnerability reports, security questionnaires and incident questions. General support requests go to <a href="mailto:support@signalcraftapps.com">support@signalcraftapps.com</a>.
+    </div>
+
+    <h2>1. Scope</h2>
+    <p>This policy covers the CleanDoc Forge app, its Forge deployments (development and production) and the accounts used to build and publish it (Atlassian developer account, GitHub, developer workstation).</p>
+
+    <h2>2. Architecture and hosting</h2>
     <ul>
-      <li><strong>Runs on Atlassian:</strong> 100% native Forge runtime (<code>nodejs22.x</code>) and Forge SQL. Zero external servers and zero outbound <code>external.fetch</code> declarations.</li>
-      <li><strong>Parameterized SQL:</strong> All Forge SQL queries use <code>sql.prepare(...).bindParams(...)</code> with positional parameters.</li>
-      <li><strong>Least-Privilege Scopes:</strong> Strictly limited to Confluence page/space/user read &amp; write scopes plus read-only Jira work status lookup.</li>
-      <li><strong>Auditability:</strong> All bulk actions generate immutable audit log entries exportable as CSV.</li>
+      <li><strong>Runs on Atlassian:</strong> CleanDoc runs entirely on Atlassian Forge (<code>nodejs22.x</code>) with Forge UI Kit and Forge SQL. There are no external servers, no third-party databases and no <code>external.fetch</code> permission in the manifest, so no customer data leaves Atlassian Cloud.</li>
+      <li><strong>Tenant isolation:</strong> data is stored in Forge SQL, which Atlassian isolates per installation. Encryption at rest and in transit, backups and data residency are provided by the Atlassian Forge platform.</li>
+      <li><strong>No AI or analytics services:</strong> the Rovo Pollution Score is computed deterministically inside Forge functions. No data is sent to LLM, analytics or tracking providers.</li>
     </ul>
-    <p>Security &amp; vulnerability reports: <a href="mailto:pierrecassagnettes+cleandoc@gmail.com">pierrecassagnettes+cleandoc@gmail.com</a></p>
+
+    <h2>3. Data handling</h2>
+    <ul>
+      <li><strong>Data stored:</strong> page metadata (IDs, titles, space keys, last-modified dates, flags, score), owner Atlassian account IDs, display names and account status, linked Jira issue keys, and an audit trail of actions taken in the app. See the <a href="privacy.html">Privacy Policy</a> for the full list.</li>
+      <li><strong>Data not stored:</strong> Confluence page bodies. Page storage content is read in memory during scans only to find Jira issue keys, and is never written to Forge SQL or logs.</li>
+      <li><strong>Retention and deletion:</strong> data stays in the installation's Forge SQL database and is deprovisioned by Atlassian Forge when the app is uninstalled. Site administrators can request an earlier purge at <a href="mailto:support@signalcraftapps.com">support@signalcraftapps.com</a>.</li>
+      <li><strong>Subprocessors:</strong> none besides Atlassian.</li>
+    </ul>
+
+    <h2>4. Access control</h2>
+    <ul>
+      <li>Authentication and authorization are handled by the Forge runtime (Forge bridge, <code>asUser()</code> / <code>asApp()</code> scoped calls). CleanDoc has no login, password or API key of its own.</li>
+      <li>Permissions follow least privilege: Confluence page, space and user scopes needed to detect and clean stale content, plus read-only access to Jira issue status. Each scope is justified in our <a href="https://github.com/Pierre38610/cleandoc-confluence/blob/main/legal/SECURITY_AND_ECOSCANNER.md">security reference</a>.</li>
+      <li>The publisher's Atlassian and GitHub accounts are protected by two-step verification. Only the publisher can deploy the app. The Forge CLI token is stored in the operating system credential store and expires after one year.</li>
+      <li>The publisher does not access customer sites or customer data. Support is given from information the customer chooses to share.</li>
+    </ul>
+
+    <h2>5. Secure development</h2>
+    <ul>
+      <li>All Forge SQL queries are parameterized (<code>sql.prepare(...).bindParams(...)</code>); no dynamic SQL from user input, no <code>eval()</code>, no HTML injection (UI Kit native rendering).</li>
+      <li>Before each release: TypeScript build, unit tests, end-to-end tests, <code>forge lint</code> and <code>npm audit</code> on production dependencies (zero known vulnerabilities at the last release).</li>
+      <li>Dependencies are kept to the Atlassian <code>@forge/*</code> packages and React, and are updated when a vulnerability is published.</li>
+      <li>Every bulk archive, ownership reassignment and whitelist action is written to an audit log that administrators can export as CSV.</li>
+    </ul>
+
+    <h2>6. Reporting a vulnerability</h2>
+    <ul>
+      <li>Email <a href="mailto:security@signalcraftapps.com">security@signalcraftapps.com</a> with a description, the affected version and steps to reproduce. Please do not open a public GitHub issue for security problems.</li>
+      <li>We acknowledge reports within 2 business days and keep the reporter informed until the issue is closed.</li>
+      <li>Severity is rated with CVSS. Critical and High issues are fixed and deployed as fast as possible (target 48 hours), and always within the deadlines of the Atlassian Marketplace Security Bug Fix Policy. Medium and Low issues are fixed within the same policy deadlines.</li>
+      <li>We do not take legal action against good-faith research that respects customer data and gives us reasonable time to fix the issue.</li>
+    </ul>
+
+    <h2>7. Incident response</h2>
+    <ul>
+      <li>We follow a written incident response plan: confirm and rate the incident, revoke and rotate any exposed credentials, fix and redeploy (or disable the affected feature), then write a post-mortem.</li>
+      <li>Atlassian is notified without delay through the Marketplace security process for any incident affecting customer data. Affected customers are informed by email with what happened, what data was involved, what was done and what they need to do.</li>
+    </ul>
+
+    <h2>8. Contact</h2>
+    <p>Security: <a href="mailto:security@signalcraftapps.com">security@signalcraftapps.com</a> &middot; Support: <a href="mailto:support@signalcraftapps.com">support@signalcraftapps.com</a> &middot; <a href="support.html">Support portal</a></p>
   </div>
 </body>
 </html>

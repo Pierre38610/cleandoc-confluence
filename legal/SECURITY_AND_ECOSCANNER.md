@@ -2,7 +2,7 @@
 
 This document summarizes the security posture of **CleanDoc — Stale-Page & Offboarding Cleaner for Confluence** and provides exact answers for the **Atlassian Marketplace Security & Privacy Assessment** and **Ecoscanner** checks.
 
-- **Publisher & Security Contact:** Pierre Cassagnettes — CleanDoc (`pierrecassagnettes+cleandoc@gmail.com`)
+- **Publisher & Security Contact:** Pierre Cassagnettes — CleanDoc (`security@signalcraftapps.com`)
 - **Public Homepage:** `https://pierre38610.github.io/cleandoc-confluence/`
 - **Privacy Policy:** `https://pierre38610.github.io/cleandoc-confluence/privacy.html`
 - **Terms of Service (EULA):** `https://pierre38610.github.io/cleandoc-confluence/terms.html`

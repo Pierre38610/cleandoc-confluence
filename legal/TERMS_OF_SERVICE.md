@@ -2,7 +2,8 @@
 
 **Effective Date:** November 2026  
 **Publisher:** Pierre Cassagnettes — CleanDoc (Independent Software Vendor, France)  
-**Support & Legal Contact:** `pierrecassagnettes+cleandoc@gmail.com`
+**Support & Legal Contact:** `support@signalcraftapps.com`  
+**Security Contact:** `security@signalcraftapps.com`
 
 ---
 
@@ -40,7 +41,7 @@ All source code, UI designs, scoring algorithms (Rovo Pollution Score), and docu
 
 ## 5. Support & Availability
 
-- Support is provided via email (`pierrecassagnettes+cleandoc@gmail.com`) and the support portal listed on the Atlassian Marketplace listing.
+- Support is provided via email (`support@signalcraftapps.com`) and the support portal listed on the Atlassian Marketplace listing.
 - Target initial response time: within **2 business days** (Monday–Friday, CET/CEST).
 - Because CleanDoc runs 100% on Atlassian Forge serverless infrastructure, runtime availability depends on Atlassian Cloud & Forge platform SLAs.
 

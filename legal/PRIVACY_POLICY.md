@@ -2,7 +2,8 @@
 
 **Effective Date:** November 2026  
 **Publisher / Data Processor:** Pierre Cassagnettes — CleanDoc (Independent Software Vendor, France / European Union)  
-**Contact Email:** `pierrecassagnettes+cleandoc@gmail.com`  
+**Contact Email:** `support@signalcraftapps.com`  
+**Security Contact:** `security@signalcraftapps.com`  
 
 ---
 
@@ -40,7 +41,7 @@ CleanDoc accesses only the minimum Confluence and Jira metadata required to perf
 - All metadata stored in Forge SQL remains strictly inside your Atlassian Forge tenant environment while the app is installed.
 - Administrators can whitelist or archive pages at any time.
 - **Uninstallation:** When an administrator uninstalls CleanDoc from a Confluence Cloud site, Atlassian automatically schedules and executes deletion of the tenant's Forge SQL database according to Atlassian Forge platform data lifecycle policies.
-- **Data Subject / Erasure Requests:** Because CleanDoc only retains Atlassian `accountId` and `displayName` references within tenant-isolated Forge SQL tables, site administrators may request manual purge or contact `pierrecassagnettes+cleandoc@gmail.com` for assistance within 72 hours.
+- **Data Subject / Erasure Requests:** Because CleanDoc only retains Atlassian `accountId` and `displayName` references within tenant-isolated Forge SQL tables, site administrators may request manual purge or contact `support@signalcraftapps.com` for assistance within 72 hours.
 
 ---
 
@@ -61,4 +62,4 @@ For customers in the European Economic Area (EEA), UK, and Switzerland:
 ## 6. Security & Contact
 
 For security reports, GDPR inquiries, or vulnerability disclosures, contact:  
-`pierrecassagnettes+cleandoc@gmail.com`
+`support@signalcraftapps.com`
