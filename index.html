@@ -17,6 +17,12 @@
     .links { margin-top: 40px; padding-top: 24px; border-top: 1px solid #334155; display: flex; flex-wrap: wrap; gap: 20px; }
     a { color: #60a5fa; text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 24px 0 8px; }
+    .btn-primary { display: inline-block; padding: 12px 22px; border-radius: 8px; background: #3b82f6; color: #fff; font-weight: 600; text-decoration: none; }
+    .btn-primary:hover { background: #2563eb; text-decoration: none; }
+    .btn-secondary { display: inline-block; padding: 12px 20px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-weight: 600; text-decoration: none; }
+    .btn-secondary:hover { border-color: #475569; background: #273449; text-decoration: none; }
+    .cta-note { margin: 8px 0 28px; color: var(--muted); font-size: 0.92rem; }
     footer { margin-top: 32px; color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
@@ -27,6 +33,11 @@
     <p class="lead">
       Keep Confluence accurate for Atlassian Rovo AI search. Automatically detect stale pages, orphan documents, resolved Jira spec pages, and content owned by offboarded employees — then archive or reassign ownership in one click.
     </p>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://marketplace.atlassian.com/apps/3327012494/cleandoc-stale-page-offboarding-cleaner-for-confluence" target="_blank" rel="noopener noreferrer">Try it free on Atlassian Marketplace</a>
+      <a class="btn-secondary" href="documentation.html">Read Documentation</a>
+    </div>
+    <p class="cta-note">Free forever up to 10 users · 30-day free trial above 10 users</p>
     <div class="grid">
       <div class="card">
         <h3>Rovo AI Readiness</h3>
@@ -42,6 +53,7 @@
       </div>
     </div>
     <div class="links">
+      <a href="https://marketplace.atlassian.com/apps/3327012494/cleandoc-stale-page-offboarding-cleaner-for-confluence" target="_blank" rel="noopener noreferrer">Atlassian Marketplace</a>
       <a href="documentation.html">Documentation</a>
       <a href="support.html">Support Portal</a>
       <a href="sla.html">Support SLA</a>
